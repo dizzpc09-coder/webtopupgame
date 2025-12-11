@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOKOTNJ - Warung Game</title>
+    <style>
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #000000;
+        --header-bg: #ffd700;
+        --card-bg: #fffacd;
+        --button-bg: #ffd700;
+        --button-text: #000000;
+        --input-bg: #ffffff;
+        --input-border: #ccc;
+      }
+
+      [data-theme="dark"] {
+        --bg-color: #1a1a1a;
+        --text-color: #ffd700;
+        --header-bg: #333333;
+        --card-bg: #2a2a2a;
+        --button-bg: #ffd700;
+        --button-text: #000000;
+        --input-bg: #2a2a2a;
+        --input-border: #555;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-image: url("https://previews.123rf.com/images/visualism/visualism1912/visualism191200091/135121659-infinite-beautiful-cosmos-dark-blue-and-golden-background-with-nebula-cluster-of-stars-in-outer.jpg"); /* Gold Nebula */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        color: var(--text-color);
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      [data-theme="dark"] body {
+        background-image: url("https://thumbs.dreamstime.com/b/golden-nebula-cloud-sparkling-star-dust-dark-cosmic-sky-abstract-background-illustration-science-fiction-space-378769806.jpg"); /* Dark Gold Nebula */
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      header {
+        background-color: var(--header-bg);
+        padding: 1rem;
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .search-container {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      header {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .search-input {
+        padding: 0.5rem;
+        border: 1px solid var(--input-border);
+        border-radius: 5px;
+        background-color: var(--input-bg);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+      }
+
+      .search-input::placeholder {
+        color: var(--text-color);
+        opacity: 0.7;
+      }
+
+      .toggle-btn {
+        background: var(--button-bg);
+        color: var(--button-text);
+        border: none;
+        padding: 0.5rem;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      .game-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .game-card {
+        background: var(--card-bg);
+        border-radius: 10px;
+        padding: 1rem;
+        flex: 1 1 300px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        order: 0;
+      }
+
+      .game-card.not-matching {
+        order: 1;
+      }
+
+      .game-card img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        border-radius: 5px;
+      }
+
+      button {
+        background: var(--button-bg);
+        color: var(--button-text);
+        border: none;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-top: 0.5rem;
+      }
+
+      footer {
+        background: var(--header-bg);
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+      }
+
+      .whatsapp-link {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .logo h1 {
+        font-family: "Cambria Math", sans-serif;
+        font-variation-settings: "wght" 700;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="https://sin1.contabostorage.com/b1d79b8bbee7475eab6c15cd3d13cd4d:tokotnj/p/1757059526official-icon.webp"
+          width="75px"
+          alt="Logo TOKOTNJ"
+        />
+
+        <h1>TOKOTNJ - Warung Game <font></font></h1>
+      </div>
+
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          id="search-input"
+          placeholder="Cari game..."
+        />
+      </div>
+
+      <button class="toggle-btn" id="theme-toggle">🌙</button>
+    </header>
+
+    <div class="container">
+      <h2>Pilih Game untuk Top Up</h2>
+      <div class="game-list" id="game-list">
+        <div class="game-card" data-game="Bloodstrike">
+          <img
+            src="https://i.pinimg.com/736x/94/76/bb/9476bb2a4d3910f6c63819d27abd24ef.jpg"
+            width="80px"
+            alt="Bloodstrike"
+          />
+          <h3>Bloodstrike</h3>
+          <p>Top up diamond dan item lainnya.</p>
+          <button onclick="orderGame('Bloodstrike')">Pesan Top Up</button>
+        </div>
+        <div class="game-card" data-game="Mobile Legends">
+          <img
+            src="https://i.pinimg.com/736x/82/55/03/8255033248d018b6c5f3d460b2deec16.jpg"
+            alt="Mobile Legends"
+          />
+          <h3>Mobile Legends</h3>
+          <p>Top up diamond dan battle points.</p>
+          <button onclick="orderGame('Mobile Legends')">Pesan Top Up</button>
+        </div>
+        <div class="game-card" data-game="Honor of Kings">
+          <img
+            src="https://i.pinimg.com/736x/1c/ff/9a/1cff9a1ebb8677d02e5c0d96199b5384.jpg"
+            alt="Honor of Kings"
+          />
+          <h3>Honor of Kings</h3>
+          <p>Top up hero dan skin.</p>
+          <button onclick="orderGame('Honor of Kings')">Pesan Top Up</button>
+        </div>
+        <div class="game-card" data-game="Free Fire">
+          <img
+            src="https://i.pinimg.com/736x/c3/57/b9/c357b90e475fde955804248b0db8890a.jpg"
+            alt="Free Fire"
+          />
+          <h3>Free Fire</h3>
+          <p>Top up diamond dan skin senjata.</p>
+          <button onclick="orderGame('Free Fire')">Pesan Top Up</button>
+        </div>
+        <div class="game-card" data-game="Roblox">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSamc9AAiWWnWJPprb0wxskGiVdI7TtcKKHOw&s"
+            alt="Roblox"
+          />
+          <h3>Roblox</h3>
+          <p>Top up Robux.</p>
+          <button onclick="orderGame('Roblox')">Pesan Top Up</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        TOKO TNJ adalah web Top Up Game resmi dengan harga termurah di
+        Indonesia.
+      </p>
+      <p>
+        Siap melayani 24 jam non-stop secara otomatis dengan semua metode
+        pembayaran terlengkap.
+      </p>
+
+      <p>
+        Hubungi Admin untuk pesanan:
+        <a
+          href="https://wa.me/6281322947755?text=Halo%20TOKOTNJ,%20saya%20ingin%20top%20up%20game."
+          class="whatsapp-link"
+          >Chat WhatsApp Admin (+62 813-2294-7755)</a
+        >
+      </p>
+    </footer>
+    <script>
+      // Toggle dark mode
+      const themeToggle = document.getElementById("theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        const currentTheme =
+          document.documentElement.getAttribute("data-theme");
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        themeToggle.textContent = newTheme === "dark" ? "☀️" : "🌙";
+      });
+
+      // Fungsi pencarian
+      const searchInput = document.getElementById("search-input");
+      const gameCards = document.querySelectorAll(".game-card");
+
+      searchInput.addEventListener("input", () => {
+        const query = searchInput.value.toLowerCase();
+        gameCards.forEach((card) => {
+          const gameName = card.getAttribute("data-game").toLowerCase();
+          if (gameName.includes(query)) {
+            card.classList.remove("not-matching");
+          } else {
+            card.classList.add("not-matching");
+          }
+        });
+      });
+
+      // Fungsi pesan (redirect ke WhatsApp)
+      function orderGame(gameName) {
+        const message = `Halo Admin TOKOTNJ, saya ingin top up untuk game ${gameName}.`;
+        const whatsappUrl = `https://wa.me/6281322947755?text=${encodeURIComponent(
+          message
+        )}`;
+        window.open(whatsappUrl, "_blank");
+      }
+    </script>
+  </body>
+</html>
